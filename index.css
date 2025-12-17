@@ -1,0 +1,661 @@
+/* ========== CSS VARIABLES FOR EASY COLOR CONTROL ========== */
+:root {
+    --color-bg: #212121;
+    --color-primary: #ff0000;
+    --color-text: #ffffff;
+    --color-hover: #ffcc00;
+    --color-border: #ffe00c;
+    --color-placeholder: #a1887f;
+
+    --sidebar-bg: #1a1a1a;
+    --sidebar-text: #ffffff;
+    --sidebar-hover: #2e2e2e;
+    --sidebar-highlight: #a259ff;
+    --font: 'Baloo 2', cursive;
+}
+/* ========== BASE RESET ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    background-color: var(--color-bg);
+    font-family: var(--font), Arial, sans-serif;
+    color: var(--color-text);
+    overflow-x: hidden;
+}
+/* ========== LAYOUT STRUCTURE ========== */
+.container {
+    display: flex;
+    height: 100vh;
+    transition: all 0.3s ease;
+}
+.sidebar {
+    width: 220px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px;
+    gap: 10px;
+    transition: width 0.3s ease;
+    overflow: hidden;
+}
+.sidebar.collapsed {
+    width: 60px;
+}
+.sidebar a {
+    color: var(--sidebar-text);
+    text-decoration: none;
+    padding: 15px;
+    font-size: 18px;
+    transition: background 0.2s, font-size 0.2s;
+}
+.sidebar a:hover {
+    background-color: var(--sidebar-hover);
+    color: var(--sidebar-highlight);
+}
+.sidebar.collapsed a {
+    font-size: 0;
+    padding: 15px 0;
+}
+#menuToggle {
+    background-color: var(--color-bg);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    transition: background 0.3s;
+}
+#menuToggle:hover {
+    background-color: #3b3b3f;
+    color: white;
+}
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    flex-grow: 1;
+    transition: margin-left 0.3s ease;
+    padding: 20px;
+    overflow-y: auto;
+    min-width: 0;
+}
+/* ========== HEADER ========== */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-bg);
+    color: white;
+    height: 80px;
+    padding: 0 20px;
+}
+/* ========== SEARCH BAR ========== */
+.form {
+    --width-of-input: 500px;
+    --border-height: 1px;
+    --border-before-color: white;
+    --border-after-color: var(--color-hover);
+    --input-hovered-color: #ffffff1f;
+    position: relative;
+    width: var(--width-of-input);
+}
+.input {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    background-color: transparent;
+    width: 100%;
+    padding-inline: 0.5em;
+    padding-block: 0.7em;
+    border: none;
+    border-bottom: var(--border-height) solid var(--border-before-color);
+}
+.input::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+}
+.input-border {
+    position: absolute;
+    background: var(--border-after-color);
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    transition: 0.3s;
+}
+input:hover {
+    background: var(--input-hovered-color);
+}
+input:focus {
+    outline: none;
+}
+input:focus ~ .input-border {
+    width: 100%;
+}
+/* ========== SIGN-IN BUTTON ========== */
+.logoSignIN {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.value {
+    height: 40px;
+    min-width: 120px;
+    font-size: 18px;
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    border-radius: 5px;
+    padding: 8px 16px;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+.value:hover {
+    background-color: var(--color-hover);
+    color: var(--color-primary);
+    border: 1px solid var(--color-hover);
+}
+.value:hover svg {
+    visibility: hidden;
+    width: 0;
+    margin: 0;
+}
+.value2 {
+    height: 40px;
+    font-size: 18px;
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    padding: 8px;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+.value2:hover {
+    background-color: var(--color-hover);
+    color: var(--color-primary);
+    border: 1px solid var(--color-hover);
+}
+.priceBuy:hover {
+    background-color: var(--color-hover);
+    color: var(--color-text);
+    fill: white;
+    cursor: pointer;
+}
+.deletplat:hover {
+    background-color: var(--color-hover);
+    color: var(--color-primary);
+    fill: white;
+    cursor: pointer;
+}
+.cart {
+    border-radius: 8px;
+    padding: 5px;
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+}
+.sighInBTN {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 15px;
+    font-size: 18px;
+    transition: background 0.2s, font-size 0.2s;
+}
+.sighInBTN:hover {
+    color: var(--sidebar-highlight);
+}
+.priceBuy {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.deletplat {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.removeUser {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    color: white;
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.removeUser:hover {
+    background-color: var(--color-hover);
+    color: var(--color-primary);
+    fill: white;
+    cursor: pointer;
+}
+.priceBuy svg {
+    fill: white;
+}
+/* ========== NAVIGATION ========== */
+.menu {
+    background-color: var(--color-bg);
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    gap: 20px;
+}
+.menu a {
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 8px;
+    border: 2px solid white;
+    background-color: #272727;
+    color: var(--color-text);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+.menu a:hover {
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+/* ========== ICON STYLE ========== */
+svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+svg:hover {
+    color: var(--color-text);
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+/* ========== CARD STYLE ========== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+    gap: 20px;
+    row-gap: 20px;
+    padding: 20px;
+}
+.card {
+    background-color: var(--color-bg);
+    border-radius: 10px;
+    height: 450px;
+    color: var(--color-text);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    gap: 0.5rem;
+}
+.imgPlat {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.card p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+.price {
+    font-weight: bold;
+    margin-top: auto;
+    color: var(--color-text);
+}
+.shadow {
+    box-shadow:
+        inset 0 -3em 3em rgba(0, 0, 0, 0.3),
+        0 0 0 2px var(--color-border),
+        0.3em 0.3em 1em rgba(0, 0, 0, 0.6);
+}
+.login {
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    background: #2c2c2c;
+    padding: 40px;
+    color: #fff;
+    border-radius: 17px;
+    font-size: 1.3em;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.login input[type="text"],
+.login input[type="password"] {
+    opacity: 1;
+    display: block;
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 13px 18px;
+    margin: 20px 0 0 0;
+    font-size: 0.8em;
+    border-radius: 100px;
+    background: #3c3c3c;
+    color: #fff;
+}   
+.error-messages {
+    color: red;
+    font-size: 0.8em;
+    word-wrap: break-word;
+}
+.login input:focus {
+    animation: bounce 1s;
+    -webkit-appearance: none;
+}
+.login input[type=submit],
+.login input[type=button],
+.h1 {
+    border: 0;
+    outline: 0;
+    width: 100%;
+    padding: 13px;
+    margin: 40px 0 0 0;
+    border-radius: 500px;
+    font-weight: 600;
+    animation: bounce2 1.6s;
+}
+.h1 {
+    padding: 0;
+    position: relative;
+    top: -35px;
+    display: block;
+    margin-bottom: 0;
+    font-size: 1.3em;
+}
+.btn {
+    background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+    color: #fff;
+    padding: 16px !important;
+}
+.btn:hover {
+    background: linear-gradient(144deg, #1e1e1e , 20%,#1e1e1e 50%,#1e1e1e );
+    color: rgb(255, 255, 255);
+    padding: 16px !important;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.login input[type=text] {
+    animation: bounce 1s;
+    -webkit-appearance: none;
+}
+.login input[type=password] {
+    animation: bounce1 1.3s;
+}
+.ui {
+    font-weight: bolder;
+    background: -webkit-linear-gradient(#B563FF, #535EFC, #0EC8EE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(0.25turn, #535EFC, #0EC8EE, #0EC8EE);
+    border-image-slice: 1;
+    display: inline;
+}
+/* ========== RESPONSIVE STYLES ========== */
+/* Mobile phones (up to 600px) */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+    .menu {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        gap: 10px;
+    }
+    .form {
+        --width-of-input: 100%;
+        width: 100%;
+    }
+    .sidebar {
+        width: 80px;
+        padding: 10px 5px;
+    }
+    .sidebar.collapsed {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    .sidebar a {
+        font-size: 14px;
+        padding: 10px 5px;
+    }
+    .sidebar.collapsed a {
+        font-size: 0;
+        padding: 10px 0;
+    }
+    .grid-container {
+        grid-template-columns: 1fr !important; 
+        padding: 10px;
+        gap: 15px;
+    }
+    .login {
+        width: 90%;
+        padding: 20px;
+        max-height: 90vh;
+        font-size: 1em;
+    }
+}
+/* Tablets (601px to 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+    .sidebar {
+        width: 150px;
+        padding: 15px 10px;
+    }
+    .sidebar.collapsed {
+        width: 60px;
+    }
+    .sidebar a {
+        font-size: 16px;
+        padding: 12px 10px;
+    }
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px;
+        gap: 20px;
+    }
+    .form {
+        --width-of-input: 100%;
+        width: 100%;
+    }
+}
+/* Small desktops (901px to 1200px) */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .sidebar {
+        width: 200px;
+    }
+    .sidebar.collapsed {
+        width: 60px;
+    }
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 20px;
+        gap: 20px;
+    }
+    .form {
+        --width-of-input: 400px;
+        width: 400px;
+    }
+}
+/* Large desktops (1201px and up) */
+@media (min-width: 1201px) {
+    .sidebar {
+        width: 220px;
+    }
+    .sidebar.collapsed {
+        width: 60px;
+    }
+    .grid-container {
+        grid-template-columns: repeat(4, minmax(100px, 1fr));
+        padding: 20px;
+        gap: 20px;
+    }
+    .form {
+        --width-of-input: 500px;
+        width: 500px;
+    }
+}
+
+/* Animations */
+@keyframes bounce {
+    0% {
+        transform: translateY(-250px);
+        opacity: 0;
+    }
+}
+@keyframes bounce1 {
+    0% {
+        opacity: 0;
+    }
+    40% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+@keyframes bounce2 {
+    0% {
+        opacity: 0;
+    }
+    70% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}
+
+/* Profile and logout */
+.profileDIV {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    flex-direction: row;
+}
+.profileDIV a {
+    color: white;
+    text-decoration: none;
+}
+.profileDIV a:hover {
+    color: var(--color-hover);
+}
+.logout {
+    display: none;
+    position: absolute;
+    width: 80px;
+    top: 100%;
+    background-color: transparent;
+    padding: 8px;
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+.logout.show {
+    display: block;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+/* ===== SHOW MODAL CLASS ===== */
+.modal.show {
+    display: flex;
+}
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Search results dropdown */
+#searchResults {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: var(--width-of-input);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.6);
+    border-radius: 0 0 10px 10px;
+    animation: slideDown 0.2s ease;
+}
+#searchResults div {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+#searchResults div:last-child {
+    border-bottom: none;
+}
+#searchResults div:hover {
+    background-color: var(--color-hover);
+    color: var(--color-bg);
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
