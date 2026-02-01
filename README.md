@@ -1,12 +1,30 @@
+# Snack Management System 🍫🥤
+
 ## 🌍 Live Demo
 
-The project is deployed and available here:
+🚀 The project is deployed and available here:
 
-🔗 http://snackmanagement.42web.io/
+[![Live Demo](https://img.shields.io/badge/Live-Demo-green)](http://snackmanagement.42web.io/)
 
 ---
 
-## 📌 Features
-- Snack inventory management
-- User login system
-- Admin dashboard
+## 📌 Project Description
+
+Snack Management System is a web application built with **PHP** and **MySQL** that helps manage snack inventory, user access, and admin operations.
+
+---
+
+## ✨ Features
+
+- ✅ Snack inventory management  
+- ✅ User login system  
+- ✅ Admin dashboard  
+
+---
+
+## 🛠️ Technologies Used
+
+- PHP  
+- MySQL  
+- HTML / CSS
+- javascript
